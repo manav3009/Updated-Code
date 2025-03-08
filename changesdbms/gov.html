@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Government and Public Sector Consulting</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          scroll-behavior: smooth;
+        }
+
+        :root {
+          --primary: #007bff; /* Blue primary color */
+          --primary-dark: #0056b3; /* Darker blue */
+          --text-primary: #333;
+          --text-secondary: #6c757d;
+          --bg-light: #f8f9fa;
+          --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+          --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+          font-family: system-ui, -apple-system, sans-serif;
+          line-height: 1.6;
+          background-color: #fff;
+          color: var(--text-primary);
+        }
+
+        .header {
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          padding: 6rem 1rem;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .header::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .header h1 {
+          font-size: 3rem;
+          margin-bottom: 1.5rem;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          position: relative;
+        }
+
+        .header p {
+          font-size: 1.25rem;
+          max-width: 800px;
+          margin: 0 auto;
+          opacity: 0.95;
+          position: relative;
+        }
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 4rem 1rem;
+        }
+
+        .section {
+          margin-bottom: 6rem;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+          color: var(--primary);
+          margin-bottom: 3rem;
+          text-align: center;
+          position: relative;
+          padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 60px;
+          height: 4px;
+          background: var(--primary);
+          border-radius: 2px;
+        }
+
+        .services-grid {
+          display: grid;
+          gap: 2rem;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .services-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        .service-card {
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          padding: 2.5rem;
+          box-shadow: var(--shadow-sm);
+          transition: all 0.3s ease;
+          border: 1px solid rgba(0,0,0,0.05);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .service-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 4px;
+          background: var(--primary);
+          transform: scaleX(0);
+          transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-md);
+        }
+
+        .service-card:hover::before {
+          transform: scaleX(1);
+        }
+
+        .service-title {
+          font-size: 1.5rem;
+          color: var(--primary);
+          margin-bottom: 1rem;
+          position: relative;
+        }
+
+        .service-text {
+          color: var(--text-secondary);
+          line-height: 1.7;
+        }
+
+        .steps {
+          max-width: 800px;
+          margin: 0 auto;
+        }
+
+        .step {
+          display: flex;
+          gap: 2rem;
+          margin-bottom: 2rem;
+          padding: 2rem;
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+          transform: translateX(8px);
+        }
+
+        .step-number {
+          font-size: 2.5rem;
+          font-weight: bold;
+          color: var(--primary);
+          min-width: 3rem;
+          line-height: 1;
+        }
+
+        .step h3 {
+          color: var(--primary);
+          margin-bottom: 0.5rem;
+          font-size: 1.25rem;
+        }
+
+        .testimonials {
+          display: grid;
+          gap: 2rem;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .testimonials {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        .testimonial {
+          background-color: var(--bg-light);
+          padding: 2.5rem;
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+          position: relative;
+        }
+
+        .testimonial::before {
+          content: '"';
+          position: absolute;
+          top: 1rem;
+          left: 1.5rem;
+          font-size: 4rem;
+          color: var(--primary);
+          opacity: 0.1;
+          font-family: Georgia, serif;
+        }
+
+        .testimonial:hover {
+          transform: scale(1.02);
+        }
+
+        .testimonial-text {
+          font-style: italic;
+          color: var(--text-secondary);
+          margin-bottom: 1.5rem;
+          position: relative;
+          z-index: 1;
+        }
+
+        .testimonial-author {
+          font-weight: 600;
+          color: var(--primary);
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .testimonial-author::before {
+          content: '';
+          display: block;
+          width: 20px;
+          height: 2px;
+          background: var(--primary);
+        }
+
+        .mentors-grid {
+          display: grid;
+          gap: 2.5rem;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .mentors-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        .mentor-card {
+          text-align: center;
+          padding: 2.5rem;
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+          transition: all 0.3s ease;
+        }
+
+        .mentor-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-md);
+        }
+
+        .mentor-image {
+          width: 180px;
+          height: 180px;
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          object-fit: cover;
+          border: 4px solid white;
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+        }
+
+        .mentor-card:hover .mentor-image {
+          transform: scale(1.05);
+        }
+
+        .mentor-card h3 {
+          color: var(--primary);
+          font-size: 1.25rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .mentor-card p {
+          color: var(--text-secondary);
+          margin-bottom: 0.5rem;
+        }
+
+        .pricing {
+          max-width: 800px;
+          margin: 0 auto;
+          text-align: center;
+          padding: 3rem;
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .cta-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          padding: 1rem 2.5rem;
+          border-radius: 0.75rem;
+          text-decoration: none;
+          font-weight: bold;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        footer {
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          text-align: center;
+          padding: 3rem;
+          margin-top: 6rem;
+        }
+
+        footer p {
+          opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+          .header h1 {
+            font-size: 2.5rem;
+          }
+
+          .section-title {
+            font-size: 2rem;
+          }
+
+          .container {
+            padding: 2rem 1rem;
+          }
+
+          .step {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+          }
+
+          .step-number {
+            min-width: auto;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <header class="header">
+        <h1>Government and Public Sector Consulting</h1>
+        <p>Helping government agencies and public sector organizations achieve their goals through strategic solutions.</p>
+      </header>
+
+      <main>
+        <section class="container section">
+          <h2 class="section-title">Our Services</h2>
+          <div class="services-grid">
+            <div class="service-card">
+              <h3 class="service-title">Policy Development</h3>
+              <p class="service-text">Develop and implement effective public policies.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Performance Improvement</h3>
+              <p class="service-text">Enhance operational efficiency and service delivery.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Digital Transformation</h3>
+              <p class="service-text">Modernize government services through digital solutions.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Program Evaluation</h3>
+              <p class="service-text">Assess program effectiveness and impact.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Risk Management</h3>
+              <p class="service-text">Identify and mitigate risks to ensure public safety and security.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Organizational Development</h3>
+              <p class="service-text">Improve organizational structure and workforce capabilities.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Our Approach</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Needs Assessment</h3>
+                <p>We conduct a thorough assessment of your agency's needs and challenges.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>Strategic Planning</h3>
+                <p>We develop a customized strategic plan aligned with your mission and goals.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Implementation Support</h3>
+                <p>We provide ongoing support and guidance during implementation.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Performance Monitoring</h3>
+                <p>We monitor performance and make adjustments to ensure success.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Our Impact</h2>
+          <div class="testimonials">
+            <div class="testimonial">
+              <p class="testimonial-text">"Their expertise helped us streamline our processes and improve service delivery to citizens."</p>
+              <p class="testimonial-author">Mayor Thompson, City of Greenville</p>
+            </div>
+            <div class="testimonial">
+              <p class="testimonial-text">"Their strategic guidance was instrumental in developing a successful public health initiative."</p>
+              <p class="testimonial-author">Dr. Ramirez, Health Department Director</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Meet Our Team</h2>
+          <div class="mentors-grid">
+            <div class="mentor-card">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" alt="Expert" class="mentor-image">
+              <h3>David Miller</h3>
+              <p>Public Policy Advisor</p>
+              <p>20+ years of experience</p>
+            </div>
+            <div class="mentor-card">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300" alt="Expert" class="mentor-image">
+              <h3>Sarah Chen</h3>
+              <p>Digital Transformation Specialist</p>
+              <p>15+ years of experience</p>
+            </div>
+            <div class="mentor-card">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=300" alt="Expert" class="mentor-image">
+              <h3>Michael Brown</h3>
+              <p>Performance Improvement Consultant</p>
+              <p>18+ years of experience</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Partner with Us</h2>
+          <div class="pricing">
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Enhance your agency's performance and serve your community effectively. Contact us for a consultation.</p>
+            <a href="#" class="cta-button">Request Consultation</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2024 Government and Public Sector Consulting. All rights reserved.</p>
+      </footer>
+    </body>
+    </html>

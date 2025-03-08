@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>JEE and NEET Guidance</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          scroll-behavior: smooth;
+        }
+
+        :root {
+          --primary: #dc3545; /* Red primary color */
+          --primary-dark: #c82333; /* Darker red */
+          --text-primary: #333;
+          --text-secondary: #6c757d;
+          --bg-light: #f8f9fa;
+          --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+          --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+          font-family: system-ui, -apple-system, sans-serif;
+          line-height: 1.6;
+          background-color: #fff;
+          color: var(--text-primary);
+        }
+
+        .header {
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          padding: 6rem 1rem;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+        }
+
+        .header::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .header h1 {
+          font-size: 3rem;
+          margin-bottom: 1.5rem;
+          text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          position: relative;
+        }
+
+        .header p {
+          font-size: 1.25rem;
+          max-width: 800px;
+          margin: 0 auto;
+          opacity: 0.95;
+          position: relative;
+        }
+
+        .container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 4rem 1rem;
+        }
+
+        .section {
+          margin-bottom: 6rem;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+          color: var(--primary);
+          margin-bottom: 3rem;
+          text-align: center;
+          position: relative;
+          padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 60px;
+          height: 4px;
+          background: var(--primary);
+          border-radius: 2px;
+        }
+
+        .services-grid {
+          display: grid;
+          gap: 2rem;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .services-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .services-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        .service-card {
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          padding: 2.5rem;
+          box-shadow: var(--shadow-sm);
+          transition: all 0.3s ease;
+          border: 1px solid rgba(0,0,0,0.05);
+          position: relative;
+          overflow: hidden;
+        }
+
+        .service-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 4px;
+          background: var(--primary);
+          transform: scaleX(0);
+          transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-md);
+        }
+
+        .service-card:hover::before {
+          transform: scaleX(1);
+        }
+
+        .service-title {
+          font-size: 1.5rem;
+          color: var(--primary);
+          margin-bottom: 1rem;
+          position: relative;
+        }
+
+        .service-text {
+          color: var(--text-secondary);
+          line-height: 1.7;
+        }
+
+        .steps {
+          max-width: 800px;
+          margin: 0 auto;
+        }
+
+        .step {
+          display: flex;
+          gap: 2rem;
+          margin-bottom: 2rem;
+          padding: 2rem;
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+          transform: translateX(8px);
+        }
+
+        .step-number {
+          font-size: 2.5rem;
+          font-weight: bold;
+          color: var(--primary);
+          min-width: 3rem;
+          line-height: 1;
+        }
+
+        .step h3 {
+          color: var(--primary);
+          margin-bottom: 0.5rem;
+          font-size: 1.25rem;
+        }
+
+        .testimonials {
+          display: grid;
+          gap: 2rem;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .testimonials {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        .testimonial {
+          background-color: var(--bg-light);
+          padding: 2.5rem;
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+          position: relative;
+        }
+
+        .testimonial::before {
+          content: '"';
+          position: absolute;
+          top: 1rem;
+          left: 1.5rem;
+          font-size: 4rem;
+          color: var(--primary);
+          opacity: 0.1;
+          font-family: Georgia, serif;
+        }
+
+        .testimonial:hover {
+          transform: scale(1.02);
+        }
+
+        .testimonial-text {
+          font-style: italic;
+          color: var(--text-secondary);
+          margin-bottom: 1.5rem;
+          position: relative;
+          z-index: 1;
+        }
+
+        .testimonial-author {
+          font-weight: 600;
+          color: var(--primary);
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+
+        .testimonial-author::before {
+          content: '';
+          display: block;
+          width: 20px;
+          height: 2px;
+          background: var(--primary);
+        }
+
+        .mentors-grid {
+          display: grid;
+          gap: 2.5rem;
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+          .mentors-grid {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        .mentor-card {
+          text-align: center;
+          padding: 2.5rem;
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+          transition: all 0.3s ease;
+        }
+
+        .mentor-card:hover {
+          transform: translateY(-8px);
+          box-shadow: var(--shadow-md);
+        }
+
+        .mentor-image {
+          width: 180px;
+          height: 180px;
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          object-fit: cover;
+          border: 4px solid white;
+          box-shadow: var(--shadow-sm);
+          transition: transform 0.3s ease;
+        }
+
+        .mentor-card:hover .mentor-image {
+          transform: scale(1.05);
+        }
+
+        .mentor-card h3 {
+          color: var(--primary);
+          font-size: 1.25rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .mentor-card p {
+          color: var(--text-secondary);
+          margin-bottom: 0.5rem;
+        }
+
+        .pricing {
+          max-width: 800px;
+          margin: 0 auto;
+          text-align: center;
+          padding: 3rem;
+          background-color: var(--bg-light);
+          border-radius: 1rem;
+          box-shadow: var(--shadow-sm);
+        }
+
+        .cta-button {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          padding: 1rem 2.5rem;
+          border-radius: 0.75rem;
+          text-decoration: none;
+          font-weight: bold;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 8px -1px rgba(0, 0, 0, 0.4);
+        }
+
+        footer {
+          background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+          color: white;
+          text-align: center;
+          padding: 3rem;
+          margin-top: 6rem;
+        }
+
+        footer p {
+          opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+          .header h1 {
+            font-size: 2.5rem;
+          }
+
+          .section-title {
+            font-size: 2rem;
+          }
+
+          .container {
+            padding: 2rem 1rem;
+          }
+
+          .step {
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1.5rem;
+          }
+
+          .step-number {
+            min-width: auto;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <header class="header">
+        <h1>JEE and NEET Guidance</h1>
+        <p>Expert coaching and mentoring to help students excel in JEE and NEET exams.</p>
+      </header>
+
+      <main>
+        <section class="container section">
+          <h2 class="section-title">Our Services</h2>
+          <div class="services-grid">
+            <div class="service-card">
+              <h3 class="service-title">Comprehensive Curriculum</h3>
+              <p class="service-text">Structured courses covering all topics in JEE and NEET syllabi.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Expert Faculty</h3>
+              <p class="service-text">Experienced teachers providing in-depth knowledge and guidance.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Mock Tests & Assessments</h3>
+              <p class="service-text">Regular mock tests and assessments to track progress and identify areas for improvement.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Personalized Mentoring</h3>
+              <p class="service-text">One-on-one mentoring to address individual student needs and challenges.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Doubt Clearing Sessions</h3>
+              <p class="service-text">Dedicated doubt clearing sessions to ensure conceptual clarity.</p>
+            </div>
+            <div class="service-card">
+              <h3 class="service-title">Study Material</h3>
+              <p class="service-text">High-quality study material and resources for effective preparation.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Our Approach</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>Assessment</h3>
+                <p>Evaluate student's current knowledge and identify areas for improvement.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>Personalized Plan</h3>
+                <p>Create a customized study plan tailored to the student's needs and goals.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>Focused Learning</h3>
+                <p>Provide focused instruction and practice sessions.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>Regular Evaluation</h3>
+                <p>Monitor progress and provide feedback to optimize performance.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Success Stories</h2>
+          <div class="testimonials">
+            <div class="testimonial">
+              <p class="testimonial-text">"With their guidance, I was able to secure a top rank in JEE. The personalized attention made all the difference."</p>
+              <p class="testimonial-author">Ravi Kumar, JEE Rank Holder</p>
+            </div>
+            <div class="testimonial">
+              <p class="testimonial-text">"Their NEET coaching helped me achieve my dream of becoming a doctor. The mock tests were incredibly helpful."</p>
+              <p class="testimonial-author">Priya Sharma, NEET Qualified</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Meet Our Educators</h2>
+          <div class="mentors-grid">
+            <div class="mentor-card">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" alt="Educator" class="mentor-image">
+              <h3>Dr. Anjali Verma</h3>
+              <p>NEET Biology Expert</p>
+              <p>10+ years of experience</p>
+            </div>
+            <div class="mentor-card">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=300" alt="Educator" class="mentor-image">
+              <h3>Prof. Rajesh Singh</h3>
+              <p>JEE Physics Expert</p>
+              <p>12+ years of experience</p>
+            </div>
+            <div class="mentor-card">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=300" alt="Educator" class="mentor-image">
+              <h3>Dr. Meera Kapoor</h3>
+              <p>NEET Chemistry Expert</p>
+              <p>11+ years of experience</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="container section">
+          <h2 class="section-title">Start Your Preparation</h2>
+          <div class="pricing">
+            <p style="margin-bottom: 2rem; font-size: 1.2rem;">Achieve your academic goals with our expert guidance. Enroll today!</p>
+            <a href="#" class="cta-button">Enroll Now</a>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2024 JEE and NEET Guidance. All rights reserved.</p>
+      </footer>
+    </body>
+    </html>
